@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A quick country guessing game with flags, landmarks, and fun clues." />
+    <title>Guess the Country</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+    <style>
+:root{--ink:#183b3d;--muted:#718081;--teal:#216e68;--mint:#e4f2ec;--paper:#fffdf8;--line:#e6e9e2;--orange:#ef9b68}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f3f5ef;color:var(--ink);font-family:'DM Sans',sans-serif}.game-shell{max-width:950px;margin:auto;padding:27px 32px 36px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}.brand{text-decoration:none;color:var(--ink);font-size:14px;font-weight:800;letter-spacing:.01em;display:flex;align-items:center;gap:9px}.brand-mark{width:29px;height:29px;border-radius:50%;background:#d9ebe2;color:var(--teal);display:grid;place-items:center;font-size:20px}.round-count,.eyebrow,.answer-label,.score-label{font-size:10px;letter-spacing:.15em;font-weight:800}.round-count{color:var(--teal)}.round-count span{color:#9aa8a3}.game-card{background:var(--paper);border:1px solid #e7e9e1;border-radius:24px;padding:38px 56px 22px;box-shadow:0 15px 45px #2947410a}.intro-row{display:flex;align-items:center;justify-content:space-between;gap:24px}.eyebrow{color:var(--teal);text-transform:uppercase;margin:0 0 9px}.intro-row h1{font:normal 42px/1.1 'DM Serif Display',serif;letter-spacing:-.025em;margin:0}.intro-row h1 span{color:var(--orange)}.subhead{color:var(--muted);font-size:14px;margin:10px 0 0}.score-box{min-width:92px;text-align:right}.score-label{display:block;color:#82918d;font-size:9px}.score-box strong{font:normal 32px 'DM Serif Display',serif;color:var(--teal)}.score-total{font-size:13px;color:#9aa8a3}.progress-track{height:5px;background:#e8eee8;border-radius:9px;margin:27px 0 22px;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--teal);border-radius:9px;transition:width .3s}.prompt-card{min-height:234px;border-radius:17px;background:#eaf3ed;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;overflow:hidden}.prompt-card:before,.prompt-card:after{content:'';position:absolute;border:1px solid #d8e9df;border-radius:50%;width:190px;height:190px;left:-86px;bottom:-136px}.prompt-card:after{width:250px;height:250px;left:auto;right:-153px;top:-173px}.prompt-top{position:absolute;left:20px;right:20px;top:17px;display:flex;justify-content:space-between;align-items:center}.category-pill{background:white;border-radius:20px;padding:6px 10px;color:var(--teal);font-size:9px;letter-spacing:.12em;font-weight:800}.sparkle{font-size:16px;color:#df9c6a}.visual{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:60px;line-height:1.1;margin:11px 0 10px;filter:drop-shadow(0 4px 3px #133e3d12)}.clue{font:normal 19px/1.4 'DM Serif Display',serif;max-width:510px;margin:0}.hint{font-size:11px;color:#718081;margin:8px 0 0}.answer-label{color:#81908b;margin:22px 0 11px;font-size:9px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{height:48px;padding:0 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:600 13px 'DM Sans',sans-serif;text-align:left;display:flex;align-items:center;gap:10px;cursor:pointer;transition:border-color .16s,background .16s,transform .16s}.choice:hover{border-color:#84b9a5;background:#f5faf6;transform:translateY(-1px)}.choice-letter{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#f0f3ef;color:#72827d;font-size:10px;font-weight:800}.choice-arrow{margin-left:auto;color:#a3b0aa}.choice.correct{border-color:#8fc7a4;background:#eaf7ed}.choice.incorrect{border-color:#e7a397;background:#fff0ed}.feedback{border-radius:11px;padding:13px 15px;margin-top:14px;display:flex;gap:5px;flex-direction:column;font-size:12px;line-height:1.5}.feedback strong{font-size:13px}.feedback-correct{background:#eaf7ed;color:#285e43}.feedback-incorrect{background:#fff0ed;color:#844a40}.next-button{display:block;margin:14px 0 0 auto;border:0;border-radius:10px;background:var(--teal);color:white;padding:13px 19px;font:700 12px 'DM Sans',sans-serif;cursor:pointer}.next-button:hover{background:#174f4a}.next-button span{margin-left:8px}.game-footer{text-align:center;color:#98a39e;font-size:10px;margin-top:22px}.game-footer span{margin-right:5px}.page-note{text-align:center;color:#87938e;font-size:11px;margin:17px 0 0}[hidden]{display:none!important}
+@media(max-width:620px){.game-shell{padding:18px 14px 28px}.topbar{margin-bottom:20px}.game-card{padding:27px 19px 19px;border-radius:19px}.intro-row{align-items:flex-start}.intro-row h1{font-size:34px}.subhead{font-size:12px;max-width:270px}.score-box{min-width:58px}.score-label{font-size:7px}.prompt-card{min-height:220px;padding:25px 19px}.clue{font-size:17px}.choices{gap:8px}.choice{padding:0 9px;font-size:12px}.choice-letter{width:21px;height:21px}.game-footer{font-size:9px}}
+
+        .game-page-link{margin-left:auto;margin-right:20px;color:var(--teal);font-size:11px;font-weight:700;text-decoration:none}.game-page-link:hover{text-decoration:underline}
+    </style>
+</head>
+<body>
+    <main class="game-shell">
+        <header class="topbar">
+            <a class="brand" href="index.html" aria-label="Go to homepage"><span class="brand-mark">&#9678;</span> little world quiz</a>
+            <a class="game-page-link" href="fromscratch.html">Travel page &rarr;</a>
+            <div class="round-count" id="round-count">ROUND 1 <span>/ 10</span></div>
+        </header>
+
+        <section class="game-card" aria-labelledby="game-title">
+            <div class="intro-row">
+                <div>
+                    <p class="eyebrow">A little trip around the world</p>
+                    <h1 id="game-title">Guess the country<span>.</span></h1>
+                    <p class="subhead">Spot the flag, recognize the landmark, or follow the clue.</p>
+                </div>
+                <div class="score-box"><span class="score-label">YOUR SCORE</span><strong id="score">0</strong><span class="score-total">/ 10</span></div>
+            </div>
+
+            <div class="progress-track" aria-label="Game progress"><div class="progress-fill" id="progress"></div></div>
+
+            <div class="prompt-card" id="prompt-card">
+                <div class="prompt-top"><span class="category-pill" id="category">FLAG</span><span class="sparkle">âœ³</span></div>
+                <div class="visual" id="visual" aria-hidden="true">ðŸ‡³ðŸ‡±</div>
+                <p class="clue" id="clue">Three horizontal stripes: red, white, and deep blue.</p>
+                <p class="hint" id="hint">Pick the country you think this belongs to.</p>
+            </div>
+
+            <div class="answer-area" id="answer-area">
+                <p class="answer-label">CHOOSE YOUR ANSWER</p>
+                <div class="choices" id="choices"></div>
+            </div>
+            <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+            <button class="next-button" id="next-button" type="button" hidden>Next round <span>â†’</span></button>
+            <div class="game-footer"><span>ðŸŒ</span> Netherlands, Belgium, Switzerland &amp; beyond</div>
+        </section>
+        <p class="page-note">Ten quick clues. How well do you know the world?</p>
+    </main>
+    <script>
+    (() => {
+        const rounds = [
+            {type:'Flag', visual:'\u{1F1F3}\u{1F1F1}', clue:'Three horizontal stripes: red, white, and deep blue.', answer:'Netherlands', detail:'That\u2019s the Netherlands! Its familiar red, white, and blue flag dates back centuries.'},
+            {type:'Landmark', visual:'\u{1F5FC}', clue:'This iron lattice tower watches over Paris from the banks of the Seine.', answer:'France', detail:'Correct, it\u2019s France! The Eiffel Tower has become one of the world\u2019s best-known landmarks.'},
+            {type:'Clue', visual:'\u{1F36B}', clue:'This country is famous for pralines, comic books, and the Atomium in Brussels.', answer:'Belgium', detail:'That\u2019s Belgium, home to Brussels, the Atomium, and a very serious love of chocolate.'},
+            {type:'Landmark', visual:'\u{1F3D4}\uFE0F', clue:'The Matterhorn rises above Zermatt in this Alpine country.', answer:'Switzerland', detail:'Yes! The Matterhorn is in Switzerland, close to the border with Italy.'},
+            {type:'Clue', visual:'\u{1F998}', clue:'A vast island nation where kangaroos roam and the Great Barrier Reef lies offshore.', answer:'Australia', detail:'That\u2019s Australia, home to the Great Barrier Reef and many unique animals.'},
+            {type:'Flag', visual:'\u{1F1EF}\u{1F1F5}', clue:'A white field with one red sun at its center.', answer:'Japan', detail:'Correct! Japan\u2019s flag is known as the Nissh\u014Dki, or \u201Csun-mark flag.\u201D'},
+            {type:'Landmark', visual:'\u{1F54C}', clue:'The Taj Mahal, built from white marble, stands in Agra.', answer:'India', detail:'It\u2019s India! The Taj Mahal was built in Agra in the 17th century.'},
+            {type:'Clue', visual:'\u{1F6B2}', clue:'Canals, tulips, and more bicycles than people in some cities point to this country.', answer:'Netherlands', detail:'The Netherlands is known for its canals, tulips, and cycling culture.'},
+            {type:'Landmark', visual:'\u{1F3DB}\uFE0F', clue:'The ancient Acropolis sits high above Athens in this Mediterranean country.', answer:'Greece', detail:'That\u2019s Greece! The Acropolis has overlooked Athens for thousands of years.'},
+            {type:'Flag', visual:'\u{1F1E7}\u{1F1EA}', clue:'Three vertical bands of black, yellow, and red.', answer:'Belgium', detail:'Belgium\u2019s flag has three vertical bands: black, yellow, and red.'}
+        ];
+        const options = ['Netherlands','Belgium','Switzerland','France','Australia','Japan','India','Greece'];
+        let index = 0, score = 0, locked = false;
+        const $ = id => document.getElementById(id);
+        function render() {
+            const r = rounds[index]; locked = false;
+            $('round-count').innerHTML = `ROUND ${index+1} <span>/ ${rounds.length}</span>`;
+            $('score').textContent = score;
+            $('progress').style.width = `${index / rounds.length * 100}%`;
+            $('category').textContent = r.type.toUpperCase();
+            $('visual').textContent = r.visual;
+            $('clue').textContent = r.clue;
+            $('feedback').hidden = true; $('next-button').hidden = true; $('answer-area').hidden = false;
+            $('choices').innerHTML = '';
+            [r.answer, ...options.filter(country => country !== r.answer)].slice(0, 4).forEach((country, n) => {
+                const button = document.createElement('button');
+                button.type = 'button'; button.className = 'choice';
+                button.innerHTML = `<span class="choice-letter">${String.fromCharCode(65+n)}</span><span>${country}</span><span class="choice-arrow">â†—</span>`;
+                button.addEventListener('click', () => choose(country, button));
+                $('choices').appendChild(button);
+            });
+        }
+        function choose(country, button) {
+            if (locked) return; locked = true;
+            const correct = country === rounds[index].answer;
+            if (correct) score++;
+            $('score').textContent = score;
+            document.querySelectorAll('.choice').forEach(el => { el.disabled = true; });
+            button.classList.add(correct ? 'correct' : 'incorrect');
+            if (!correct) document.querySelectorAll('.choice').forEach(el => { if (el.textContent.includes(rounds[index].answer)) el.classList.add('correct'); });
+            $('answer-area').hidden = true;
+            $('feedback').className = `feedback ${correct ? 'feedback-correct' : 'feedback-incorrect'}`;
+            $('feedback').innerHTML = `<strong>${correct ? 'Nice one!' : `Not quite â€” it was ${rounds[index].answer}.`}</strong><span>${rounds[index].detail}</span>`;
+            $('feedback').hidden = false;
+            $('next-button').textContent = index === rounds.length - 1 ? 'See my results â†’' : 'Next round â†’';
+            $('next-button').hidden = false;
+        }
+        $('next-button').addEventListener('click', () => {
+            if (index < rounds.length - 1) { index++; render(); return; }
+            $('round-count').innerHTML = 'ALL DONE <span>\u2726</span>';
+            $('progress').style.width = '100%';
+            $('category').textContent = 'TRIP COMPLETE'; $('visual').textContent = score >= 8 ? 'ðŸ†' : 'ðŸŒŽ';
+            $('clue').textContent = score >= 8 ? 'World-class country spotting!' : 'Every clue is a new place to discover.';
+            $('hint').textContent = `You got ${score} out of ${rounds.length} countries right.`;
+            $('answer-area').hidden = true; $('feedback').hidden = true;
+            $('next-button').textContent = 'Play again â†»'; $('next-button').onclick = () => { index=0; score=0; $('next-button').onclick=null; render(); };
+        });
+        render();
+    })();
+    </script>
+</body>
+</html>
